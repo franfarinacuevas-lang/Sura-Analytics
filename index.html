@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Análisis de prensa · Seguros SURA</title>
-<meta name="claude:search" content="Dashboard de resultados de prensa que compara a Seguros SURA con otras aseguradoras chilenas: share of voice, tono, tipo de medio, temas, evolución mensual, alertas y una tabla filtrable de notas. Diseño corporativo en azules con acentos cian, tarjetas redondeadas y barras horizontales. Es un benchmark o informe de monitoreo de medios.">
+<meta name="claude:search" content="Dashboard de resultados de prensa que compara a Seguros SURA con otras aseguradoras chilenas: share of voice, tono, tipo de medio, temas, evolución mensual y una tabla filtrable de notas, organizados en pestañas. Diseño corporativo en azules con acentos cian, tarjetas redondeadas y barras horizontales. Es un benchmark o informe de monitoreo de medios.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -89,11 +89,6 @@ header .meta span b{color:var(--cian);font-weight:700}
 .mes{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;margin-bottom:14px}
 .mes .pair{display:grid;gap:4px}
 .fill.prom{background:var(--gris2)}
-/* alertas */
-.alertas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.alertas li{background:#fff;border-radius:12px;padding:14px 18px;border-left:5px solid var(--neg);display:grid;gap:4px}
-.alertas .t{font-weight:700}
-.alertas .m{font-size:13px;color:var(--muted)}
 /* tabla */
 .filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
 .filtros label{font-size:12px;font-weight:700;color:var(--muted);display:grid;gap:4px}
@@ -118,6 +113,13 @@ footer details{background:rgba(255,255,255,.07);border-radius:12px;padding:12px 
 footer summary{cursor:pointer;font-weight:700;color:#fff;min-height:28px}
 footer details ul{margin:8px 0 0;padding-left:18px}
 .franja{background:var(--noche);color:#fff;text-align:center;font-weight:800;letter-spacing:.18em;font-size:13px;padding:12px 16px}
+.tabs{position:sticky;top:0;z-index:5;background:#fff;box-shadow:0 1px 0 var(--linea),0 4px 16px rgba(0,51,160,.08)}
+.tabs .wrap{display:flex;gap:4px}
+.tabs a{flex:none;display:flex;align-items:center;min-height:52px;padding:0 16px;color:var(--muted);font-weight:700;font-size:15px;text-decoration:none;border-bottom:4px solid transparent;white-space:nowrap}
+.tabs a:hover{color:var(--azul)}
+.tabs a[aria-selected=true]{color:var(--azul);border-bottom-color:var(--cian)}
+.tabs a:focus-visible{outline:3px solid var(--cian);outline-offset:-3px}
+.panel[hidden]{display:none}
 .tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .1s;z-index:9;max-width:260px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){section{padding:40px 0}.card{padding:16px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--linea)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:700;color:var(--muted);font-size:12px}.stack td:empty{display:none}.notas tr.sura td:first-child{box-shadow:none}.stack tr{padding-inline:12px}}
@@ -151,6 +153,15 @@ footer details ul{margin:8px 0 0;padding-left:18px}
   </div>
 </header>
 
+<nav class="tabs" aria-label="Secciones del informe"><div class="wrap scroll" role="tablist">
+  <a href="#resumen" role="tab" data-t="resumen">Resumen</a>
+  <a href="#share-of-voice" role="tab" data-t="share-of-voice">Share of voice</a>
+  <a href="#temas" role="tab" data-t="temas">Temas</a>
+  <a href="#evolucion" role="tab" data-t="evolucion">Evolución y medios</a>
+  <a href="#notas" role="tab" data-t="notas">Todas las notas</a>
+</div></nav>
+
+<div class="panel" id="p-resumen" role="tabpanel">
 <section class="banda">
   <div class="wrap">
     <h2>¿Cómo le fue a <b>SURA</b> en prensa?</h2>
@@ -161,6 +172,9 @@ footer details ul{margin:8px 0 0;padding-left:18px}
   </div>
 </section>
 
+</div>
+
+<div class="panel" id="p-share-of-voice" role="tabpanel">
 <section>
   <div class="wrap">
     <h2>Share of <b>voice</b></h2>
@@ -188,6 +202,9 @@ footer details ul{margin:8px 0 0;padding-left:18px}
   </div>
 </section>
 
+</div>
+
+<div class="panel" id="p-temas" role="tabpanel">
 <section class="banda">
   <div class="wrap">
     <h2>¿De qué <b>temas</b> se habla?</h2>
@@ -200,7 +217,14 @@ footer details ul{margin:8px 0 0;padding-left:18px}
   </div>
 </section>
 
+</div>
+
+<div class="panel" id="p-evolucion" role="tabpanel">
 <section>
+  <div class="wrap">
+    <h2>Evolución y <b>medios</b></h2>
+    <p class="lead">Notas por mes de SURA frente al promedio de la competencia, y los medios que más impactos le dieron.</p>
+  </div>
   <div class="wrap grid2">
     <div class="card">
       <h3>Evolución mensual de notas</h3>
@@ -215,15 +239,10 @@ footer details ul{margin:8px 0 0;padding-left:18px}
   </div>
 </section>
 
-<section style="padding-top:0">
-  <div class="wrap">
-    <h2>Alertas de <b>tono negativo</b></h2>
-    <p class="lead" id="alertas-lead"></p>
-    <ul class="alertas" id="alertas"></ul>
-  </div>
-</section>
+</div>
 
-<section style="padding-top:0">
+<div class="panel" id="p-notas" role="tabpanel">
+<section>
   <div class="wrap">
     <h2>Todas las <b>notas</b></h2>
     <p class="lead">Filtra, busca por título y ordena por fecha o impactos.</p>
@@ -250,6 +269,7 @@ footer details ul{margin:8px 0 0;padding-left:18px}
     <p class="nota" id="nota-dup"></p>
   </div>
 </section>
+</div>
 
 <footer>
   <div class="wrap">
@@ -514,11 +534,9 @@ $('nota-meses').textContent=`El promedio de la competencia divide las notas del 
 const tmMax=medRank[0]?.i||1;
 $('top-medios').innerHTML=medRank.map((o,ix)=>`<div class="bar" data-tip="${esc(o.m)}: ${fmt(o.i)} impactos en ${o.n} nota${o.n>1?'s':''}"><span class="n" title="${esc(o.m)}">${ix+1}. ${esc(o.m)}</span><span class="trk"><span class="fill sura" style="width:calc(${o.i/tmMax*100}% - 5.5em)"></span><span class="val">${mill(o.i)}</span></span></div>`).join('');
 
-/* alertas */
-const neg=D.filter(x=>x.to=='Negativo').sort((a,b)=>(b.d||0)-(a.d||0));
+/* negativas (para hallazgos) */
+const neg=D.filter(x=>x.to=='Negativo');
 const negA=by(neg,'a');
-$('alertas-lead').textContent=neg.length?`${neg.length} nota${neg.length>1?'s':''} con tono negativo en el período: `+Object.keys(negA).map(a=>`${negA[a].length} de ${a}`).join(', ')+'. '+(negA.SURA?'':'SURA no registra notas negativas.'):'No hay notas con tono negativo en el período.';
-$('alertas').innerHTML=neg.map(x=>`<li><span class="t">${esc(x.t)}</span><span class="m">${esc(x.a)} · ${esc(x.m)} · ${esc(x.fs)} · ${fmt(x.i)} impactos · ${esc(x.te)}</span></li>`).join('');
 
 /* hallazgos (se calculan solos a partir de los datos) */
 const H=[];
@@ -573,6 +591,16 @@ if(log.imp.length)li.push(`Impactos no numéricos (contados como 0): filas ${log
 if(dup.length)li.push(`Notas repetidas entre aseguradoras: ${dup.length}, se mantienen para cada una.`);
 li.push('Los números de fila corresponden a la grilla original (la fila 1 es el encabezado).');
 $('limpieza').innerHTML=li.map(x=>`<li>${x}</li>`).join('');
+
+/* pestañas */
+const TABS=[...document.querySelectorAll('.tabs a')];
+function verTab(){
+  let id=location.hash.slice(1); if(!TABS.some(a=>a.dataset.t==id)) id='resumen';
+  TABS.forEach(a=>{const on=a.dataset.t==id;a.setAttribute('aria-selected',on);if(on)a.scrollIntoView({block:'nearest',inline:'nearest'})});
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!='p-'+id);
+}
+addEventListener('hashchange',()=>{verTab();const n=document.querySelector('.tabs');if(scrollY>n.offsetTop)scrollTo({top:n.offsetTop})});
+verTab();
 
 /* tooltip */
 const tip=$('tip');
