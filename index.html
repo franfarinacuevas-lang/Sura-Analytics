@@ -140,13 +140,14 @@ footer details ul{margin:8px 0 0;padding-left:18px}
   </svg>
   <div class="wrap">
     <div class="top">
-      <span class="marca">Informe de prensa · Benchmark aseguradoras</span>
+      <span class="marca">Informe de prensa en medios tier 1 · Benchmark aseguradoras</span>
       <div class="logo-slot" id="logo-sura">Logo SURA<br><small>(archivo oficial pendiente)</small></div>
     </div>
     <h1>Análisis de prensa · Seguros <b>SURA</b> vs. industria aseguradora</h1>
     <div class="meta">
       <span>Período: <b id="periodo">—</b></span>
       <span>Fecha de corte: <b id="corte">—</b></span>
+      <span>Universo: <b>medios tier 1</b></span>
       <span>Notas analizadas: <b id="total-notas">—</b></span>
     </div>
   </div>
@@ -155,7 +156,7 @@ footer details ul{margin:8px 0 0;padding-left:18px}
 <section class="banda">
   <div class="wrap">
     <h2>¿Cómo le fue a <b>SURA</b> en prensa?</h2>
-    <p class="lead">Indicadores de Seguros SURA en el período analizado.</p>
+    <p class="lead">Indicadores de Seguros SURA en medios tier 1, período <span class="per"></span>.</p>
     <div class="kpis" id="kpis"></div>
     <div class="clave" id="clave"></div>
     <ul class="hallazgos" id="hallazgos"></ul>
@@ -165,7 +166,7 @@ footer details ul{margin:8px 0 0;padding-left:18px}
 <section>
   <div class="wrap">
     <h2>Share of <b>voice</b></h2>
-    <p class="lead">Notas e impactos potenciales por aseguradora. SURA en azul; la competencia en gris.</p>
+    <p class="lead">Notas e impactos potenciales por aseguradora en medios tier 1. SURA en azul; la competencia en gris.</p>
     <div class="grid2">
       <div class="card"><h3>Notas por aseguradora</h3><div class="bars" id="sov-notas"></div></div>
       <div class="card"><h3>Impactos potenciales por aseguradora</h3><div class="bars" id="sov-imp"></div></div>
@@ -256,7 +257,7 @@ footer details ul{margin:8px 0 0;padding-left:18px}
   <div class="wrap">
     <div class="fila">
       <div>
-        <div><b>Fuentes:</b> Grilla de análisis de prensa ALTA, monitoreo de medios.</div>
+        <div><b>Fuentes:</b> Grilla de análisis de prensa ALTA, monitoreo de medios tier 1 (<span class="per"></span>).</div>
         <div><b>Fecha de corte:</b> <span id="corte2">—</span></div>
         <div>Elaborado por ALTA Comunicación para Seguros SURA.</div>
       </div>
@@ -444,7 +445,12 @@ const aseg=Object.keys(byA).sort((x,y)=>byA[y].length-byA[x].length||sum(byA[y])
 const totI=sum(D), sI=sum(S);
 const corteTxt=(()=>{const m=(cfg.fechaCorte||'').match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);return m?fDate(new Date(+m[3],+m[2]-1,+m[1])):(cfg.fechaCorte||'—')})();
 
-$('periodo').textContent=dates.length?`${fDate(dates[0])} al ${fDate(dates.at(-1))}`:'—';
+const mesesP=[...new Set(D.map(x=>x.mes))].filter(m=>m!=SC).sort();
+const lista=a=>a.length>1?a.slice(0,-1).join(', ')+' y '+a.at(-1):a.join('');
+const anios=[...new Set(mesesP.map(m=>m.slice(0,4)))];
+$('periodo').textContent=mesesP.length?(anios.length==1?`${lista(mesesP.map(m=>MESES[+m.slice(5)-1]))} de ${anios[0]}`:lista(mesesP.map(mesLabel))):'—';
+document.querySelectorAll('.per').forEach(e=>e.textContent=$('periodo').textContent);
+$('periodo').title=dates.length?`Notas del ${fDate(dates[0])} al ${fDate(dates.at(-1))}`:'';
 $('corte').textContent=$('corte2').textContent=corteTxt;
 $('total-notas').textContent=fmt(D.length)+' en '+aseg.length+' aseguradoras';
 
@@ -461,7 +467,7 @@ const kpis=[
  {ic:'doc',bg:'var(--cian)',v:fmt(S.length),l:'Notas de SURA',s:`${pct(S.length,D.length)}% del total de notas`},
  {ic:'eye',bg:'var(--verde)',v:fmt(sI),l:'Impactos potenciales',s:`${pct(sI,totI)}% del total de impactos`},
  {ic:'up',bg:'var(--amar)',v:pct(sPos,S.length)+'%',l:'Tono positivo',s:`${sPos} de ${S.length} notas`},
- {ic:'grid',bg:'var(--cian)',v:fmt(Object.keys(sMed).length),l:'Medios distintos',s:'que publicaron sobre SURA'},
+ {ic:'grid',bg:'var(--cian)',v:fmt(Object.keys(sMed).length),l:'Medios tier 1 distintos',s:'que publicaron sobre SURA'},
  {ic:'star',bg:'var(--verde)',v:esc(medRank[0]?.m||'—'),l:'Medio con más impactos',s:medRank[0]?`${fmt(medRank[0].i)} impactos en ${medRank[0].n} nota${medRank[0].n>1?'s':''}`:''}];
 $('kpis').innerHTML=kpis.map(k=>`<div class="kpi"><span class="ico" style="background:${k.bg}">${IC[k.ic]}</span><div class="v"${k.ic=='star'?' style="font-size:clamp(20px,2.2vw,26px)"':''}>${k.v}</div><div class="l">${k.l}</div><div class="s">${esc(k.s)}</div></div>`).join('');
 
@@ -504,7 +510,7 @@ const mData=meses.map(m=>({m,s:S.filter(x=>x.mes==m).length,c:comp.filter(x=>x.m
 const mMax=Math.max(1,...mData.flatMap(o=>[o.s,o.c]));
 const dec=v=>v.toLocaleString('es-CL',{maximumFractionDigits:1});
 $('meses').innerHTML=mData.map(o=>`<div class="mes"><span class="n">${mesLabel(o.m)}</span><div class="pair"><span class="trk" data-tip="SURA · ${mesLabel(o.m)}: ${o.s} notas"><span class="fill sura" style="width:calc(${o.s/mMax*100}% - 3em)"></span><span class="val sura">${o.s}</span></span><span class="trk" data-tip="Promedio competencia · ${mesLabel(o.m)}: ${dec(o.c)} notas"><span class="fill prom" style="width:calc(${o.c/mMax*100}% - 3em)"></span><span class="val">${dec(o.c)}</span></span></div></div>`).join('');
-$('nota-meses').textContent=`El promedio de la competencia divide las notas del mes de las ${nComp} aseguradoras restantes entre ${nComp}.`+(dates.length&&dates[0].getDate()>1?` El primer mes (${mesLabel(meses[0])}) puede estar incompleto: la grilla parte el ${fDate(dates[0])}.`:'');
+$('nota-meses').textContent=`El promedio de la competencia divide las notas del mes de las ${nComp} aseguradoras restantes entre ${nComp}.`;
 
 /* top medios */
 const tmMax=medRank[0]?.i||1;
