@@ -9,4 +9,4 @@ Dashboard estático (un solo `index.html`) elaborado por ALTA Comunicación para
 4. Guarda y sube el cambio a la rama `main`: Vercel publica solo.
 
 ## Logos
-Pon los archivos oficiales en `img/` (`logo-sura.png`, `logo-alta.png`) y reemplaza los recuadros "logo-slot" del HTML, como indica el comentario `LOGOS`.
+Los logos oficiales están en `img/` y también incrustados en base64 dentro de `index.html`.
