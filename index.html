@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Análisis de prensa · Seguros SURA</title>
+<meta name="claude:search" content="Dashboard de resultados de prensa que compara a Seguros SURA con otras aseguradoras chilenas: share of voice, tono, tipo de medio, temas, evolución mensual, alertas y una tabla filtrable de notas. Diseño corporativo en azules con acentos cian, tarjetas redondeadas y barras horizontales. Es un benchmark o informe de monitoreo de medios.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--azul:#0033A0;--azul2:#1E6BE6;--azul3:#0047BB;--noche:#0A2472;--cian:#2EC4E6;--amar:#E8E337;--verde:#3CC47C;--hueso:#FAF9F6;--ink:#141B34;--muted:#5A6378;--linea:#E3E5EA;--gris:#C3C8D2;--gris2:#9AA2B1;--pos:#1E6BE6;--neu:#B9C0CC;--neg:#D64545}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--hueso);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",Poppins,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:400;line-height:1.1;margin:0;color:var(--azul)}
+h1 b,h2 b{font-weight:800}
+h2{font-size:clamp(26px,3.4vw,36px)}
+h2::after,h1::after{content:"";display:block;width:56px;height:5px;border-radius:3px;background:var(--amar);margin-top:14px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:56px 0}
+.lead{color:var(--muted);margin:10px 0 28px;max-width:70ch}
+.scroll{overflow-x:auto}
+/* header */
+header{position:relative;background:linear-gradient(135deg,var(--azul) 0%,var(--azul3) 55%,var(--azul2) 100%);color:#fff;overflow:hidden}
+header .curvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+header .wrap{position:relative;padding-top:28px;padding-bottom:64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:56px}
+.marca{font-weight:700;letter-spacing:.02em;font-size:14px;opacity:.9}
+.logo-slot{border:2px dashed rgba(255,255,255,.6);border-radius:12px;padding:10px 16px;font-size:13px;text-align:center;min-width:150px;color:#fff}
+.logo-slot img{display:block;max-height:44px;max-width:180px}
+header h1{color:#fff;font-size:clamp(32px,5vw,52px);max-width:20ch;line-height:1.05}
+header .meta{margin-top:22px;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px}
+header .meta span b{color:var(--cian);font-weight:700}
+/* bandas azules */
+.banda{background:linear-gradient(160deg,var(--azul2),var(--azul3));color:#fff}
+.banda h2{color:#fff}
+.banda .lead{color:#DCE6FB}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.kpi{background:var(--noche);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.ico{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--noche)}
+.ico svg{width:22px;height:22px}
+.kpi .v{font-size:clamp(24px,2.5vw,32px);font-weight:800;color:var(--cian);line-height:1.05;overflow-wrap:anywhere}
+.kpi .l{font-size:14px;color:#DCE6FB}
+.kpi .s{font-size:13px;color:#AFC3EE}
+.clave{margin-top:28px;background:var(--noche);border-radius:12px;padding:22px 24px;border-left:6px solid var(--cian)}
+.tag{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--amar)}
+.clave p{margin:8px 0 0;font-size:clamp(18px,2vw,22px);line-height:1.35}
+.clave em{font-style:normal;color:var(--cian);font-weight:700}
+.hallazgos{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px}
+.hallazgos li{background:rgba(10,36,114,.55);border-radius:12px;padding:18px 20px;font-size:15px}
+.hallazgos li b{color:var(--cian)}
+/* tarjetas blancas */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:20px}
+@media(max-width:420px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{background:#fff;border-radius:12px;padding:22px;box-shadow:0 1px 0 var(--linea),0 6px 24px rgba(0,51,160,.06)}
+.card h3{font-size:18px;font-weight:700;margin-bottom:16px}
+.nota{font-size:13px;color:var(--muted);margin-top:14px}
+/* barras */
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(90px,8.5em) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
+.bar .n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .n.sura{font-weight:800;color:var(--azul)}
+.trk{display:flex;align-items:center;gap:8px}
+.fill{height:18px;border-radius:0 4px 4px 0;background:var(--gris);flex:none;min-width:2px}
+.fill.sura{background:var(--azul)}
+.val{font-size:13px;color:var(--muted);white-space:nowrap}
+.val.sura{color:var(--azul);font-weight:700}
+.stk{display:flex;height:22px;gap:2px;border-radius:4px;overflow:hidden}
+.stk div{height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap}
+.stk .c-Neutro,.stk .c-PRINT,.stk .c-RADIO2{color:var(--ink)}
+.c-Positivo{background:var(--pos)}.c-Neutro{background:var(--neu)}.c-Negativo{background:var(--neg)}
+.c-Sin{background:repeating-linear-gradient(45deg,#E6E8EC 0 4px,#fff 4px 8px);color:var(--ink)!important}
+.c-WEB{background:#1E6BE6}.c-PRINT{background:#2EC4E6}.c-RADIO{background:#7B5BD6}.c-TV{background:#F2A33A;color:var(--ink)!important}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-bottom:14px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+/* heatmap */
+.heat{border-collapse:separate;border-spacing:3px;width:100%;font-size:13px}
+.heat th{font-weight:600;color:var(--muted);text-align:center;padding:4px;font-size:12px}
+.heat th.r{text-align:left;color:var(--ink);white-space:nowrap}
+.heat th.r.sura{color:var(--azul);font-weight:800}
+.heat td{text-align:center;border-radius:6px;padding:10px 4px;font-weight:700;min-width:44px}
+.heat tr.sura td{outline:2px solid var(--azul);outline-offset:-2px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pill{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
+.pill.si{background:#E3F7FC;color:#035E73}.pill.no{background:#F1F2F5;color:var(--muted)}
+/* meses */
+.mes{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;align-items:center;margin-bottom:14px}
+.mes .pair{display:grid;gap:4px}
+.fill.prom{background:var(--gris2)}
+/* alertas */
+.alertas{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.alertas li{background:#fff;border-radius:12px;padding:14px 18px;border-left:5px solid var(--neg);display:grid;gap:4px}
+.alertas .t{font-weight:700}
+.alertas .m{font-size:13px;color:var(--muted)}
+/* tabla */
+.filtros{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.filtros label{font-size:12px;font-weight:700;color:var(--muted);display:grid;gap:4px}
+select,input{font:inherit;font-size:16px;min-height:44px;border:1px solid var(--gris);border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);width:100%}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--cian);outline-offset:1px}
+button{font:inherit;font-size:14px;font-weight:700;min-height:44px;border:0;border-radius:10px;padding:8px 16px;background:var(--azul);color:#fff;cursor:pointer}
+.resumen{font-size:14px;color:var(--muted);margin:6px 0 10px}
+table.notas{width:100%;border-collapse:collapse;font-size:14px;background:#fff;border-radius:12px;overflow:hidden}
+.notas th{background:var(--azul);color:#fff;text-align:left;padding:10px;font-size:13px;font-weight:700;white-space:nowrap}
+.notas td{padding:9px 10px;border-bottom:1px solid var(--linea);vertical-align:top}
+.notas td:first-child{white-space:nowrap}
+.notas td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.notas tr.sura td:first-child{box-shadow:inset 4px 0 0 var(--azul)}
+.chip{display:inline-block;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700}
+.chip.Positivo{background:#E2ECFD;color:#0B47B5}.chip.Neutro{background:#EEF0F3;color:#4A5366}.chip.Negativo{background:#FBE5E5;color:#A22727}.chip.Sin{background:#FFF8D6;color:#6B5E00}
+/* pie */
+footer{background:var(--azul);color:#DCE6FB;font-size:14px}
+footer .wrap{padding-top:40px;padding-bottom:24px;display:grid;gap:18px}
+footer .fila{display:flex;flex-wrap:wrap;justify-content:space-between;gap:20px;align-items:center}
+footer b{color:#fff}
+footer details{background:rgba(255,255,255,.07);border-radius:12px;padding:12px 16px}
+footer summary{cursor:pointer;font-weight:700;color:#fff;min-height:28px}
+footer details ul{margin:8px 0 0;padding-left:18px}
+.franja{background:var(--noche);color:#fff;text-align:center;font-weight:800;letter-spacing:.18em;font-size:13px;padding:12px 16px}
+.tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:13px;padding:6px 10px;border-radius:8px;opacity:0;transition:opacity .1s;z-index:9;max-width:260px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){section{padding:40px 0}.card{padding:16px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--linea)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start!important}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-weight:700;color:var(--muted);font-size:12px}.stack td:empty{display:none}.notas tr.sura td:first-child{box-shadow:none}.stack tr{padding-inline:12px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<!-- =====================================================================
+     LOGOS: reemplaza el contenido de los dos recuadros "logo-slot"
+     por <img src="img/logo-sura.png" alt="Seguros SURA"> y
+     <img src="img/logo-alta.png" alt="ALTA Comunicación">
+     (o por una imagen en base64: src="data:image/png;base64,...").
+     ===================================================================== -->
+
+<header>
+  <svg class="curvas" viewBox="0 0 1200 420" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-50 330 C 250 210, 520 470, 820 300 S 1150 160, 1260 230" fill="none" stroke="#2EC4E6" stroke-width="2" opacity=".45"/>
+    <path d="M-50 370 C 280 260, 560 500, 860 340 S 1160 210, 1260 280" fill="none" stroke="#fff" stroke-width="1.5" opacity=".18"/>
+    <path d="M700 -20 C 820 120, 1000 80, 1260 10 L1260 -20 Z" fill="#fff" opacity=".06"/>
+    <circle cx="1080" cy="330" r="160" fill="#2EC4E6" opacity=".08"/>
+  </svg>
+  <div class="wrap">
+    <div class="top">
+      <span class="marca">Informe de prensa · Benchmark aseguradoras</span>
+      <div class="logo-slot" id="logo-sura">Logo SURA<br><small>(archivo oficial pendiente)</small></div>
+    </div>
+    <h1>Análisis de prensa · Seguros <b>SURA</b> vs. industria aseguradora</h1>
+    <div class="meta">
+      <span>Período: <b id="periodo">—</b></span>
+      <span>Fecha de corte: <b id="corte">—</b></span>
+      <span>Notas analizadas: <b id="total-notas">—</b></span>
+    </div>
+  </div>
+</header>
+
+<section class="banda">
+  <div class="wrap">
+    <h2>¿Cómo le fue a <b>SURA</b> en prensa?</h2>
+    <p class="lead">Indicadores de Seguros SURA en el período analizado.</p>
+    <div class="kpis" id="kpis"></div>
+    <div class="clave" id="clave"></div>
+    <ul class="hallazgos" id="hallazgos"></ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Share of <b>voice</b></h2>
+    <p class="lead">Notas e impactos potenciales por aseguradora. SURA en azul; la competencia en gris.</p>
+    <div class="grid2">
+      <div class="card"><h3>Notas por aseguradora</h3><div class="bars" id="sov-notas"></div></div>
+      <div class="card"><h3>Impactos potenciales por aseguradora</h3><div class="bars" id="sov-imp"></div></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap grid2">
+    <div class="card">
+      <h3>Tono por aseguradora</h3>
+      <div class="leg" id="leg-tono"></div>
+      <div class="bars" id="tono"></div>
+    </div>
+    <div class="card">
+      <h3>Tipo de medio</h3>
+      <div class="leg" id="leg-tipo"></div>
+      <div class="bars" id="tipo"></div>
+      <div id="tipo-tabla"></div>
+    </div>
+  </div>
+</section>
+
+<section class="banda">
+  <div class="wrap">
+    <h2>¿De qué <b>temas</b> se habla?</h2>
+    <p class="lead">Notas por tema y aseguradora. Mientras más oscuro el recuadro, más notas.</p>
+    <div class="card scroll"><table class="heat" id="heat"></table></div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="kpi"><span class="tag">SURA LIDERA O EMPATA EN</span><div class="pills" id="lidera"></div></div>
+      <div class="kpi"><span class="tag">SURA NO APARECE EN</span><div class="pills" id="ausente"></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap grid2">
+    <div class="card">
+      <h3>Evolución mensual de notas</h3>
+      <div class="leg"><span><i style="background:var(--azul)"></i>SURA</span><span><i style="background:var(--gris2)"></i>Promedio competencia (por aseguradora)</span></div>
+      <div id="meses"></div>
+      <p class="nota" id="nota-meses"></p>
+    </div>
+    <div class="card">
+      <h3>Top medios de SURA por impactos</h3>
+      <div class="bars" id="top-medios"></div>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Alertas de <b>tono negativo</b></h2>
+    <p class="lead" id="alertas-lead"></p>
+    <ul class="alertas" id="alertas"></ul>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <h2>Todas las <b>notas</b></h2>
+    <p class="lead">Filtra, busca por título y ordena por fecha o impactos.</p>
+    <div class="filtros">
+      <label>Buscar título<input id="f-q" type="search" placeholder="Ej.: mamografía"></label>
+      <label>Aseguradora<select id="f-a"></select></label>
+      <label>Tipo<select id="f-ti"></select></label>
+      <label>Tono<select id="f-to"></select></label>
+      <label>Tema<select id="f-te"></select></label>
+      <label>Mes<select id="f-m"></select></label>
+      <label>Ordenar por<select id="f-o">
+        <option value="fd">Fecha (más reciente)</option><option value="fa">Fecha (más antigua)</option>
+        <option value="id">Impactos (mayor a menor)</option><option value="ia">Impactos (menor a mayor)</option>
+      </select></label>
+      <label>&nbsp;<button id="f-reset" type="button">Limpiar filtros</button></label>
+    </div>
+    <p class="resumen" id="t-resumen"></p>
+    <div class="scroll">
+      <table class="notas stack" id="tabla">
+        <thead><tr><th>Fecha</th><th>Título</th><th>Medio</th><th>Aseguradora</th><th>Tipo</th><th>Tono</th><th>Tema</th><th>Impactos</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="nota" id="nota-dup"></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fila">
+      <div>
+        <div><b>Fuentes:</b> Grilla de análisis de prensa ALTA, monitoreo de medios.</div>
+        <div><b>Fecha de corte:</b> <span id="corte2">—</span></div>
+        <div>Elaborado por ALTA Comunicación para Seguros SURA.</div>
+      </div>
+      <div class="logo-slot" id="logo-alta">Logo ALTA<br><small>(archivo oficial pendiente)</small></div>
+    </div>
+    <details>
+      <summary>Notas de limpieza de datos</summary>
+      <ul id="limpieza"></ul>
+    </details>
+  </div>
+  <div class="franja">A. ALTA COMUNICACIÓN</div>
+</footer>
+
+<div class="tip" id="tip" role="tooltip"></div>
+
+<!-- =====================================================================
+     ███  INICIO BLOQUE DE DATOS  ███
+     Para actualizar:
+       1. En la grilla de Google Sheets: Archivo > Descargar > Valores separados
+          por comas (.csv) de la hoja "analisis".
+       2. Abre el .csv con un editor de texto, copia TODO su contenido
+          (incluida la fila de encabezados) y pégalo reemplazando las líneas
+          entre <script id="datos" ...> y </script>.
+       3. Cambia la fecha de corte en "config" (formato DD-MM-AAAA).
+       4. Guarda y vuelve a publicar en Vercel.
+     El dashboard limpia los datos solo (tono, tema, aseguradora, cifras y
+     fechas); no edites los valores a mano.
+     ===================================================================== -->
+<script id="config" type="application/json">
+{ "fechaCorte": "11-12-2026" }
+</script>
+<script id="datos" type="text/csv">
+Fecha,Título,Medio,TONO,TIPO,TEMA,ASEGURADORA,IMP. POTENCIALES
+26-09-2026,"Entrevista a Felipe Reyes, director de planificación de la programación artística del GAM.",Radio Cooperativa,positivo,RADIO,EXPERTO,SURA,94.253
+11-09-2026,"Prevenir y cuidarnos, la mejor forma de celebrar",El Heraldo El Diario del Maule Sur,positivo,PRINT,EXPERTO,SURA,4.071
+27-10-2026,"Solo una de cada diez mujeres aseguradas se hizo una mamografía preventiva en 2025, según datos de Seguros SURA",Diariosustentable.com,positivo,WEB,EXPERTO,SURA,12.900
+27-10-2026,¿Tienes un seguro?: Estas son las asistencias que podrías desconocer y que te ahorrarán dinero,Biobiochile.cl,positivo,WEB,SOSTENIBILIDAD,SURA,29.600.000
+19-10-2026,Mes del cáncer de mama: 1 de cada 10 mujeres aseguradas se hizo una mamografía preventiva en 2025,Biobiochile.cl,positivo,WEB,SOSTENIBILIDAD,SURA,29.600.000
+18-10-2026,Coberturas y acompañamiento en cada etapa del cáncer de mama,La Tercera,positivo,PRINT,SOSTENIBILIDAD,SURA,255.500
+18-10-2026,Solo el 10% de las aseguradas de Seguros SURA accedió a la mamografía preventiva en 2025,La Tercera,positivo,PRINT,EXPERTO,SURA,255.500
+14-10-2026,El seguro que pagamos y no usamos,Diariosustentable.com,positivo,WEB,EXPERTO,SURA,12.900
+11-10-2026,Seguros SURA participó en una nueva edición del ATP Challenger Antofagasta,El Mercurio de Antofagasta,positivo,PRINT,SOSTENIBILIDAD,SURA,7.600
+09-10-2026,Hablar de salud mental no está siendo suficiente,El Heraldo El Diario del Maule Sur,positivo,PRINT,EXPERTO,SURA,4.071
+16-11-2026,Seguros SURA presentó la 11ª versión de Artweek con más de 14 mil obras en exhibición,Latercera.com,positivo,WEB,SOSTENIBILIDAD,SURA,18.000.000
+15-11-2026,Seguros SURA presentó la 11ª versión de Artweek con más de 14 mil obras en exhibición,La Tercera,positivo,PRINT,SOSTENIBILIDAD,SURA,255.500
+12-11-2026,"Hernández va a tener que pagar el auto, es parte del costo que tendrá que asumir'",Las Últimas Noticias,positivo,PRINT,EXPERTO,SURA,255.286
+05-11-2026,"“La adaptación protege la producción, pero no la demanda”: los cuatro escenarios de Seguros SURA para el vino del Maule",Diariosustentable.com,positivo,WEB,EXPERTO,SURA,12.900
+02-11-2026,EL ALZA DE LOS COSTOS MÉDICOS DESAFÍA LA SOSTENIBILIDAD DE LOS SEGUROS COMPLEMENTARIOS,El Diario Financiero,positivo,PRINT,SOSTENIBILIDAD,SURA,81.343
+15-09-2026,"Suprema ordena a aseguradora pagar $9,7 millones por auto dañado por tromba de Talcahuano en 2019",Biobiochile.cl,neutro,WEB,siniestro,MAPFRE,29.600.000
+15-09-2026,Empresa de seguros deberá indemnizar con casi $10 millones a dueño de vehículo dañado por tromba marina: Firma había rechazado el pago,Cnnchile.com,neutro,WEB,siniestro,MAPFRE,4.600.000
+30-11-2026,"Grupo BICE gana $274.792 millones a septiembre, 40% más",Chocale.cl,Neutro,WEB,negocio,BICE VIDA,391.200
+27-11-2026,El nuevo antecedente sobre el seguro que Eduardo CruzCoke dejó al morir y que para la defensa podría cambiar el foco del caso,La Tercera,Neutro,PRINT,negocio,BICE VIDA,255.500
+27-11-2026,Grupo BICE elevó 40% sus utilidades a septiembre y alcanza ganancias por $ 274.792 millones,Df.cl,Neutro,WEB,negocio,BICE VIDA,5.500.000
+27-11-2026,Grupo BICE reporta utilidades por más de US$266 millones a septiembre 2026,Latercera.com,neutro,WEB,siniestros,BICE VIDA,18.000.000
+26-11-2026,El nuevo antecedente sobre el seguro que Eduardo Cruz-Coke dejó al morir y que para la defensa podría cambiar el foco del caso,Latercera.com,,WEB,SINIestros,BICE VIDA,18.000.000
+30-10-2026,¿Buscas cambiar tu auto? Estas son las fechas del AutoDay 2026,Chocale.cl,Positivo,WEB,EXPERTO,SEGUROS FALABELLA,391.200
+28-10-2026,AutoDay 2026: ¿Cuándo es y qué ofertas tendrá el evento automotriz?,Meganoticias.cl,Positivo,WEB,INDUSTRIA,SEGUROS FALABELLA,5.800.000
+27-10-2026,"AutoDay 2026: evento reunirá ofertas y descuentos en vehículos, seguros y accesorios",Radioagricultura.cl,Positivo,WEB,INDUSTRIA,SEGUROS FALABELLA,1.000.000
+27-10-2026,AutoDay 2026: anuncian evento de descuentos en vehículos ¿Cómo revisar las ofertas?,Biobiochile.cl,Positivo,WEB,INDUSTRIA,SEGUROS FALABELLA,29.600.000
+27-10-2026,"AutoDay 2026 en Chile: confirman la fecha oficial del evento automotriz, las 25 marcas participantes y las ofertas",Adnradio.cl,Positivo,WEB,INDUSTRIA,SEGUROS FALABELLA,8.300.000
+16-09-2026,BCI vuelve a tener la mayor participación en el número de vehículos asegurados,Latercera.com,positivo,WEB,INDUSTRIA,ZURICH,18.000.000
+28-10-2026,EL AVANCE DE LA INTELIGENCIA ARTIFICIAL COMO CONSEJERA DE COMPRAS,El Diario Financiero,positivo,PRINT,INNOVACIÓN,ZURICH,81.343
+23-10-2026,Crisis laboral en Chile: 59% de los trabajadores no tiene ahorros suficientes para enfrentar un período sin ingresos,Adnradio.cl,positivo,WEB,EXPERTO,ZURICH,8.300.000
+14-10-2026,Consorcio destrona a Metlife como la mayor compañía de seguros de vida del país por primera vez,La Tercera,positivo,PRINT,INDUSTRIA,ZURICH,255.500
+23-11-2026,"Premio IMPULSA celebró su 11° aniversario: iniciativa organizada por ChileMujeres, PwC y LT Pulso",Latercera.com,positivo,WEB,SOSTENIBILIDAD,ZURICH,18.000.000
+22-11-2026,Premio IMPULSA celebró su 11% aniversario,La Tercera,positivo,PRINT,SOSTENIBILIDAD,ZURICH,255.500
+21-11-2026,La mirada de quienes están impulsando el cambio,La Tercera,positivo,PRINT,SOSTENIBILIDAD,ZURICH,255.500
+20-11-2026,Ex Rectora Rosa Devés recibe distinción por su trayectoria en favor de la equidad de género,Radio.uchile.cl,positivo,WEB,SOSTENIBILIDAD,ZURICH,31.400
+08-11-2026,"Innovación y cercanía, claves para ganar la confianza de los clientes",El Mercurio,positivo,PRINT,INNOVACIÓN,ZURICH,263.714
+25-10-2026,Más de 150 líderes empresariales se reunieron en Toku Forward para conversar cómo aplicar hoy la IA,El Mercurio,positivo,PRINT,industria,Bci Seguros,263.714
+23-10-2026,"“Fue una colilla”: aseguradoras demandan a Cencosud y Bodegas San Francisco por US$ 10,8 millones por incendio de Lo Aguirre",Df.cl,neutro,WEB,industria,Bci Seguros,5.500.000
+19-10-2026,Cáncer de mama: por qué la prevención y la protección financiera van de la mano,Las Últimas Noticias,positivo,PRINT,sostenibilidad,Bci Seguros,255.286
+14-10-2026,De la idea al impacto: Descubre los casos premiados en los IAB Mixx 2026,Df.cl,positivo,WEB,industria,Bci Seguros,5.500.000
+12-10-2026,No terminaron el trabajo,El Mercurio,negativo,PRINT,siniestros,Bci Seguros,263.714
+11-10-2026,Después de Rotter & Krauss: los negocios que buscan los Yarur para Empresas SB,Df.cl,neutro,WEB,negocio,Bci Seguros,5.500.000
+11-10-2026,DESPUÉS DE ROTTER & KRAUSS: LOS NEGOCIOS QUE BUSCAN LOS YARUR PARA EMPRESAS SB,DFMas,neutro,PRINT,negocio,Bci Seguros,81.343
+09-10-2026,Ahora: Llegó a buscar su auto perdido en el aluvión.,Canal CHV Noticias,positivo,TV,experto,Bci Seguros,910.000
+05-10-2026,Cyber Monday 2026: lo que debes revisar antes y después de comprar durante el evento online,Radioagricultura.cl,positivo,RADIO,industria,Bci Seguros,1.000.000
+02-10-2026,"CyberMonday 2026 en Chile: Fecha de inicio, su horario y las marcas que participan",Chilevision.cl,positivo,WEB,industria,Bci Seguros,4.600.000
+22-11-2026,Bci Seguros y Cavem realizaron su 16? encuentro anual automotor,El Mercurio,positivo,PRINT,industria,Bci Seguros,263.714
+20-11-2026,Encuentro Automotor de Bci Seguros y CAVEM analizó los desafíos de la industria para 2027,El Diario Financiero,positivo,PRINT,industria,Bci Seguros,81.343
+20-11-2026,"Chile Open confirma su tercer tenista para edición 2027: el argentino Tomás Etcheverry, 29° del ATP",Biobiochile.cl,positivo,WEB,deporte,Bci Seguros,29.600.000
+16-11-2026,Alejandro Tabilo es el segundo jugador confirmado para el Chile Open 2027,Espn.cl,positivo,WEB,deporte ,Bci Seguros,203.960
+15-11-2026,Bci Seguros abordó la protección de afiliados a Fonasa en su encuentro anual de salud,El Mercurio,positivo,PRINT,experto,Bci Seguros,263.714
+13-11-2026,Bci Seguros reunió al sector salud para abordar nuevas alternativas de protección para afiliados a Fonasa,El Diario Financiero,positivo,PRINT,experto,Bci Seguros,81.343
+13-11-2026,¿Quién paga los autos robados?: La disputa judicial entre BCI Seguros y los malls,Df.cl,negativo,WEB,industria,Bci Seguros,5.500.000
+13-11-2026,Alerta de sobrestock y presión del dólar: las proyecciones para el mercado automotor chileno en 2027,Theclinic.cl,positivo,WEB,experto,Bci Seguros,4.800.000
+12-11-2026,Chile Open confirma su primer gran nombre para el 2027 e informa proceso de venta de entradas,Biobiochile.cl,positivo,WEB,deporte,Bci Seguros,29.600.000
+12-11-2026,Chile Open anuncia a su primer gran invitado para la edición 2027: hay fecha para la venta de entradas,Adnradio.cl,positivo,WEB,deporte,Bci Seguros,8.300.000
+09-11-2026,Datos en certificado de matrimonio,El Mercurio,neutro,PRINT,industria,Bci Seguros,263.714
+09-11-2026,Daños por el temporal,El Mercurio,negativo,PRINT,industria,Bci Seguros,263.714
+06-11-2026,Dramático panorama de salud: 7 de cada 10 chilenos debieron postergar atenciones por costos,24horas.cl,positivo,WEB,experto,Bci Seguros,5.200.000
+05-11-2026,Estudio revela que 8 de cada 10 chilenos no podrían pagar una emergencia médica de $1 millón,Radioagricultura.cl,positivo,WEB,experto,Bci Seguros,1.000.000
+02-11-2026,Salud y finanzas familiares: cómo enfrentar los gastos imprevistos,El Diario Financiero,positivo,PRINT,experto,Bci Seguros,81.343
+02-11-2026,EL CAMBIO CLIMÁTICO PONE A PRUEBA LA COBERTURA DE VIVIENDAS E INFRAESTRUCTURA,El Diario Financiero,positivo,PRINT,experto,Bci Seguros,81.343
+02-11-2026,Su seguro no cubrió el robo,El Mercurio,negativo,PRINT,siniestros,Bci Seguros,263.714
+02-11-2026,Cobro por tag fuera de vigencia,El Mercurio,negativo,PRINT,industria,Bci Seguros,263.714
+17-10-2026,El mapa de la innovación empresarial en Chile: estas son las 30 compañías que lideran el Ranking MIC 2026,El Mercurio,positivo,PRINT,INDUSTRIA,METLIFE,263.714
+04-10-2026,Ocho casos de automatización: El empleo no siempre cae derrotado,La Tercera,positivo,PRINT,INNOVACIÓN,METLIFE,255.500
+30-10-2026,¿Buscas cambiar tu auto? Estas son las fechas del AutoDay 2026,Chocale.cl,Positivo,WEB,EXPERTO,CONSORCIO,391.200
+28-10-2026,AutoDay 2026: ¿Cuándo es y qué ofertas tendrá el evento automotriz?,Meganoticias.cl,Positivo,WEB,INDUSTRIA,CONSORCIO,5.800.000
+27-10-2026,Anuncio: Seguros Consorcio,Radio Bio Bío Osorno,Positivo,RADIO,INDUSTRIA,CONSORCIO,115.313
+27-10-2026,"AutoDay 2026: evento reunirá ofertas y descuentos en vehículos, seguros y accesorios",Radioagricultura.cl,Positivo,WEB,INDUSTRIA,CONSORCIO,1.000.000
+27-10-2026,AutoDay 2026: anuncian evento de descuentos en vehículos ¿Cómo revisar las ofertas?,Biobiochile.cl,Positivo,WEB,INDUSTRIA,CONSORCIO,29.600.000
+27-10-2026,"AutoDay 2026 en Chile: confirman la fecha oficial del evento automotriz, las 25 marcas participantes y las ofertas",Adnradio.cl,Positivo,WEB,INDUSTRIA,CONSORCIO,8.300.000
+26-10-2026,Seguros Consorcio: Protección para el hogar,Radio Bio Bío Osorno,Positivo,RADIO,INDUSTRIA,CONSORCIO,115.313
+23-10-2026,Seguros Consorcio: Asistencia vehicular,Radio Bio Bío Osorno,Positivo,RADIO,INDUSTRIA,CONSORCIO,115.313
+</script>
+<!-- ███  FIN BLOQUE DE DATOS  ███ -->
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('es-CL');
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const SC='Sin clasificar';
+
+/* ---------- CSV ---------- */
+function parseCSV(t){
+  const rows=[];let r=[],f='',q=false;
+  t=t.replace(/^﻿/,'');
+  for(let i=0;i<t.length;i++){
+    const c=t[i];
+    if(q){ if(c=='"'){ if(t[i+1]=='"'){f+='"';i++} else q=false } else f+=c }
+    else if(c=='"') q=true;
+    else if(c==','){r.push(f);f=''}
+    else if(c=='\n'||c=='\r'){ if(c=='\r'&&t[i+1]=='\n')i++; r.push(f);rows.push(r);r=[];f='' }
+    else f+=c;
+  }
+  if(f!==''||r.length){r.push(f);rows.push(r)}
+  return rows.filter(x=>x.some(v=>v.trim()!==''));
+}
+const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+
+/* ---------- Limpieza ---------- */
+const ASEG={'sura':'SURA','seguros sura':'SURA','bci seguros':'BCI Seguros','bci':'BCI Seguros','mapfre':'MAPFRE','zurich':'Zurich','metlife':'MetLife','consorcio':'Consorcio','seguros consorcio':'Consorcio','bice vida':'BICE Vida','seguros falabella':'Seguros Falabella','falabella':'Seguros Falabella'};
+const TEMAS={'experto':'Experto','sostenibilidad':'Sostenibilidad','industria':'Industria','negocio':'Negocio','innovacion':'Innovación','deporte':'Deporte','deportes':'Deporte','siniestro':'Siniestros','siniestros':'Siniestros'};
+const TONOS={'positivo':'Positivo','neutro':'Neutro','negativo':'Negativo'};
+const TIPOS=['WEB','PRINT','RADIO','TV'];
+const log={tono:{},tema:{},aseg:{},vacios:[],fechas:[],imp:[]};
+const note=(o,a,b)=>{if(a!==b){const k=`"${a}" → ${b}`;o[k]=(o[k]||0)+1}};
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1).toLowerCase();
+
+const raw=parseCSV($('datos').textContent.trim());
+const head=raw.shift().map(norm);
+const col=k=>head.findIndex(h=>h.startsWith(k));
+const C={f:col('fecha'),t:col('titulo'),m:col('medio'),to:col('tono'),ti:col('tipo'),te:col('tema'),a:col('aseguradora'),i:col('imp')};
+let cfg={};try{cfg=JSON.parse($('config').textContent)}catch(e){}
+
+const D=raw.map((r,ix)=>{
+  const g=k=>C[k]>=0?(r[C[k]]||'').trim():'';
+  const fila=ix+2, faltan=[];
+  // tono
+  let to=g('to'); const toN=TONOS[norm(to)]; if(!to){faltan.push('TONO');to=SC} else {note(log.tono,to,toN||to);to=toN||cap(to)}
+  // tema
+  let te=g('te').replace(/\s+/g,' '); const teN=TEMAS[norm(te)]; if(!te){faltan.push('TEMA');te=SC} else {note(log.tema,r[C.te],teN||cap(te));te=teN||cap(te)}
+  // aseguradora
+  let a=g('a'); const aN=ASEG[norm(a)]; if(!a){faltan.push('ASEGURADORA');a=SC} else {note(log.aseg,a,aN||a);a=aN||a}
+  // tipo
+  let ti=g('ti').toUpperCase(); if(!ti){faltan.push('TIPO');ti=SC}
+  // medio / título
+  let m=g('m'); if(!m){faltan.push('Medio');m=SC}
+  let t=g('t'); if(!t){faltan.push('Título');t=SC}
+  // impactos
+  const iS=g('i'); let i=parseInt(iS.replace(/[^\d]/g,''),10); if(!iS){faltan.push('IMP. POTENCIALES');i=0} else if(isNaN(i)){log.imp.push(fila);i=0}
+  // fecha
+  const fs=g('f'); const mm=fs.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})$/); let d=null;
+  if(mm) d=new Date(+mm[3],+mm[2]-1,+mm[1]); if(!fs) faltan.push('Fecha'); else if(!d||isNaN(d)) log.fechas.push(fila);
+  const mes=d?`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`:SC;
+  if(faltan.length) log.vacios.push({fila,faltan,t});
+  return {fila,d,fs,mes,t,m,to,ti,te,a,i};
+});
+
+/* ---------- Agregados ---------- */
+const by=(arr,k)=>arr.reduce((o,x)=>((o[x[k]]=o[x[k]]||[]).push(x),o),{});
+const sum=arr=>arr.reduce((s,x)=>s+x.i,0);
+const dates=D.filter(x=>x.d).map(x=>x.d).sort((a,b)=>a-b);
+const fDate=d=>`${d.getDate()} de ${MESES[d.getMonth()]} de ${d.getFullYear()}`;
+const mesLabel=k=>{if(k==SC)return SC;const [y,m]=k.split('-');return `${MESES[+m-1].slice(0,3)} ${y}`};
+const S=D.filter(x=>x.a=='SURA'), comp=D.filter(x=>x.a!='SURA');
+const byA=by(D,'a');
+const aseg=Object.keys(byA).sort((x,y)=>byA[y].length-byA[x].length||sum(byA[y])-sum(byA[x]));
+const totI=sum(D), sI=sum(S);
+const corteTxt=(()=>{const m=(cfg.fechaCorte||'').match(/^(\d{1,2})-(\d{1,2})-(\d{4})$/);return m?fDate(new Date(+m[3],+m[2]-1,+m[1])):(cfg.fechaCorte||'—')})();
+
+$('periodo').textContent=dates.length?`${fDate(dates[0])} al ${fDate(dates.at(-1))}`:'—';
+$('corte').textContent=$('corte2').textContent=corteTxt;
+$('total-notas').textContent=fmt(D.length)+' en '+aseg.length+' aseguradoras';
+
+/* KPIs */
+const sMed=by(S,'m'); const medRank=Object.keys(sMed).map(m=>({m,n:sMed[m].length,i:sum(sMed[m])})).sort((a,b)=>b.i-a.i);
+const sPos=S.filter(x=>x.to=='Positivo').length;
+const IC={
+ doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/></svg>',
+ eye:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 14l5-5 5 5"/><circle cx="12" cy="12" r="10"/></svg>',
+ grid:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg>'};
+const kpis=[
+ {ic:'doc',bg:'var(--cian)',v:fmt(S.length),l:'Notas de SURA',s:`${pct(S.length,D.length)}% del total de notas`},
+ {ic:'eye',bg:'var(--verde)',v:fmt(sI),l:'Impactos potenciales',s:`${pct(sI,totI)}% del total de impactos`},
+ {ic:'up',bg:'var(--amar)',v:pct(sPos,S.length)+'%',l:'Tono positivo',s:`${sPos} de ${S.length} notas`},
+ {ic:'grid',bg:'var(--cian)',v:fmt(Object.keys(sMed).length),l:'Medios distintos',s:'que publicaron sobre SURA'},
+ {ic:'star',bg:'var(--verde)',v:esc(medRank[0]?.m||'—'),l:'Medio con más impactos',s:medRank[0]?`${fmt(medRank[0].i)} impactos en ${medRank[0].n} nota${medRank[0].n>1?'s':''}`:''}];
+$('kpis').innerHTML=kpis.map(k=>`<div class="kpi"><span class="ico" style="background:${k.bg}">${IC[k.ic]}</span><div class="v"${k.ic=='star'?' style="font-size:clamp(20px,2.2vw,26px)"':''}>${k.v}</div><div class="l">${k.l}</div><div class="s">${esc(k.s)}</div></div>`).join('');
+
+/* barras genéricas */
+const barRows=(items,max,valFmt,tip)=>items.map(o=>{const s=o.k=='SURA';return `<div class="bar" data-tip="${esc(tip(o))}"><span class="n${s?' sura':''}" title="${esc(o.k)}">${esc(o.k)}</span><span class="trk"><span class="fill${s?' sura':''}" style="width:calc(${max?o.v/max*100:0}% - 5.5em)"></span><span class="val${s?' sura':''}">${valFmt(o)}</span></span></div>`}).join('');
+const nItems=aseg.map(k=>({k,v:byA[k].length}));
+$('sov-notas').innerHTML=barRows(nItems,Math.max(...nItems.map(o=>o.v)),o=>`${o.v} · ${pct(o.v,D.length)}%`,o=>`${o.k}: ${o.v} notas (${pct(o.v,D.length)}% del total)`);
+const iItems=aseg.map(k=>({k,v:sum(byA[k])})).sort((a,b)=>b.v-a.v);
+const mill=v=>v>=1e6?(v/1e6).toLocaleString('es-CL',{maximumFractionDigits:1})+' M':fmt(v);
+$('sov-imp').innerHTML=barRows(iItems,Math.max(...iItems.map(o=>o.v)),o=>`${mill(o.v)} · ${pct(o.v,totI)}%`,o=>`${o.k}: ${fmt(o.v)} impactos (${pct(o.v,totI)}%)`);
+
+/* apiladas */
+const stack=(label,arr,key,cats,sura)=>{const n=arr.length;return `<div class="bar"><span class="n${sura?' sura':''}">${esc(label)}</span><div class="stk">${cats.map(c=>{const v=arr.filter(x=>x[key]==c).length;if(!v)return '';const p=v/n*100;const cl=c==SC?'Sin':c;return `<div class="c-${cl}" style="width:${p}%" data-tip="${esc(label)} · ${esc(c)}: ${v} nota${v>1?'s':''} (${Math.round(p)}%)">${p>=12?Math.round(p)+'%':''}</div>`}).join('')}</div></div>`};
+const tonos=['Positivo','Neutro','Negativo',...(D.some(x=>x.to==SC)?[SC]:[])];
+const extraTon=[...new Set(D.map(x=>x.to))].filter(x=>!tonos.includes(x)); tonos.push(...extraTon);
+$('leg-tono').innerHTML=tonos.map(c=>`<span><i class="c-${c==SC?'Sin':c}"></i>${esc(c)}</span>`).join('');
+$('tono').innerHTML=aseg.map(a=>stack(a,byA[a],'to',tonos,a=='SURA')).join('');
+const tipos=[...TIPOS,...[...new Set(D.map(x=>x.ti))].filter(x=>!TIPOS.includes(x))];
+$('leg-tipo').innerHTML=tipos.map(c=>`<span><i class="c-${c==SC?'Sin':c}"></i>${esc(c)}</span>`).join('');
+$('tipo').innerHTML=stack('SURA',S,'ti',tipos,true)+stack('Total industria',D,'ti',tipos,false);
+$('tipo-tabla').innerHTML=`<table class="heat" style="margin-top:16px"><tr><th></th>${tipos.map(t=>`<th>${esc(t)}</th>`).join('')}</tr>`+
+ [['SURA',S],['Total',D]].map(([l,arr])=>`<tr><th class="r${l=='SURA'?' sura':''}">${l}</th>${tipos.map(t=>{const v=arr.filter(x=>x.ti==t).length;return `<td style="background:#F3F5F9">${v}</td>`}).join('')}</tr>`).join('')+'</table><p class="nota">Cantidad de notas por tipo de medio.</p>';
+
+/* heatmap temas */
+const temaOrden=['Experto','Sostenibilidad','Industria','Negocio','Innovación','Deporte','Siniestros'];
+const temas=[...temaOrden.filter(t=>D.some(x=>x.te==t)),...[...new Set(D.map(x=>x.te))].filter(t=>!temaOrden.includes(t))];
+const cnt=(a,t)=>byA[a].filter(x=>x.te==t).length;
+const hmax=Math.max(...aseg.flatMap(a=>temas.map(t=>cnt(a,t))));
+const shade=v=>{if(!v)return 'background:#F3F5F9;color:#AAB1BF';const k=v/hmax;const l=95-k*62;return `background:hsl(220 80% ${l}%);color:${l<60?'#fff':'#0A2472'}`};
+$('heat').innerHTML=`<tr><th></th>${temas.map(t=>`<th>${esc(t)}</th>`).join('')}</tr>`+aseg.map(a=>`<tr class="${a=='SURA'?'sura':''}"><th class="r${a=='SURA'?' sura':''}">${esc(a)}</th>${temas.map(t=>{const v=cnt(a,t);return `<td style="${shade(v)}" data-tip="${esc(a)} · ${esc(t)}: ${v} nota${v==1?'':'s'}">${v||'·'}</td>`}).join('')}</tr>`).join('');
+const lidera=[],empata=[],ausente=[];
+temas.forEach(t=>{const s=S.filter(x=>x.te==t).length;const mx=Math.max(0,...aseg.filter(a=>a!='SURA').map(a=>cnt(a,t)));if(!s)ausente.push(t);else if(s>mx)lidera.push({t,s,mx});else if(s==mx)empata.push({t,s,mx})});
+$('lidera').innerHTML=[...lidera.map(o=>`<span class="pill si">${esc(o.t)} · ${o.s} notas</span>`),...empata.map(o=>`<span class="pill si">${esc(o.t)} · ${o.s} (empate)</span>`)].join('')||'<span class="pill no">Ningún tema</span>';
+$('ausente').innerHTML=ausente.map(t=>`<span class="pill no">${esc(t)}</span>`).join('')||'<span class="pill no">Aparece en todos</span>';
+
+/* meses */
+const meses=[...new Set(D.map(x=>x.mes))].filter(m=>m!=SC).sort();
+const nComp=aseg.filter(a=>a!='SURA').length||1;
+const mData=meses.map(m=>({m,s:S.filter(x=>x.mes==m).length,c:comp.filter(x=>x.mes==m).length/nComp}));
+const mMax=Math.max(1,...mData.flatMap(o=>[o.s,o.c]));
+const dec=v=>v.toLocaleString('es-CL',{maximumFractionDigits:1});
+$('meses').innerHTML=mData.map(o=>`<div class="mes"><span class="n">${mesLabel(o.m)}</span><div class="pair"><span class="trk" data-tip="SURA · ${mesLabel(o.m)}: ${o.s} notas"><span class="fill sura" style="width:calc(${o.s/mMax*100}% - 3em)"></span><span class="val sura">${o.s}</span></span><span class="trk" data-tip="Promedio competencia · ${mesLabel(o.m)}: ${dec(o.c)} notas"><span class="fill prom" style="width:calc(${o.c/mMax*100}% - 3em)"></span><span class="val">${dec(o.c)}</span></span></div></div>`).join('');
+$('nota-meses').textContent=`El promedio de la competencia divide las notas del mes de las ${nComp} aseguradoras restantes entre ${nComp}.`+(dates.length&&dates[0].getDate()>1?` El primer mes (${mesLabel(meses[0])}) puede estar incompleto: la grilla parte el ${fDate(dates[0])}.`:'');
+
+/* top medios */
+const tmMax=medRank[0]?.i||1;
+$('top-medios').innerHTML=medRank.map((o,ix)=>`<div class="bar" data-tip="${esc(o.m)}: ${fmt(o.i)} impactos en ${o.n} nota${o.n>1?'s':''}"><span class="n" title="${esc(o.m)}">${ix+1}. ${esc(o.m)}</span><span class="trk"><span class="fill sura" style="width:calc(${o.i/tmMax*100}% - 5.5em)"></span><span class="val">${mill(o.i)}</span></span></div>`).join('');
+
+/* alertas */
+const neg=D.filter(x=>x.to=='Negativo').sort((a,b)=>(b.d||0)-(a.d||0));
+const negA=by(neg,'a');
+$('alertas-lead').textContent=neg.length?`${neg.length} nota${neg.length>1?'s':''} con tono negativo en el período: `+Object.keys(negA).map(a=>`${negA[a].length} de ${a}`).join(', ')+'. '+(negA.SURA?'':'SURA no registra notas negativas.'):'No hay notas con tono negativo en el período.';
+$('alertas').innerHTML=neg.map(x=>`<li><span class="t">${esc(x.t)}</span><span class="m">${esc(x.a)} · ${esc(x.m)} · ${esc(x.fs)} · ${fmt(x.i)} impactos · ${esc(x.te)}</span></li>`).join('');
+
+/* hallazgos (se calculan solos a partir de los datos) */
+const H=[];
+const rN=nItems.findIndex(o=>o.k=='SURA')+1, rI=iItems.findIndex(o=>o.k=='SURA')+1;
+const ord=n=>n+'.ª';
+if(S.length){
+ const lider=nItems[0];
+ H.push(rN==1?`SURA lidera el share of voice con <b>${S.length} notas (${pct(S.length,D.length)}%)</b> de ${D.length}; le sigue ${esc(nItems[1]?.k)} con ${nItems[1]?.v}.`:`SURA es la ${ord(rN)} aseguradora con más notas: <b>${S.length} de ${D.length} (${pct(S.length,D.length)}%)</b>. Lidera ${esc(lider.k)} con ${lider.v} notas (${pct(lider.v,D.length)}%).`);
+ H.push(`En impactos potenciales SURA es ${rI==1?'la primera':'la '+ord(rI)}: <b>${fmt(sI)} (${pct(sI,totI)}%)</b>. El ${pct(medRank[0].i,sI)}% de esos impactos viene de un solo medio, ${esc(medRank[0].m)} (${medRank[0].n} nota${medRank[0].n>1?'s':''}).`);
+ const cPos=comp.filter(x=>x.to=='Positivo').length;
+ H.push(`El <b>${pct(sPos,S.length)}% de las notas de SURA es positivo</b>, frente al ${pct(cPos,comp.length)}% de la competencia. ${negA.SURA?`SURA tiene ${negA.SURA.length} nota(s) negativa(s).`:`No tiene notas negativas; las ${neg.length} negativas del período son de ${Object.keys(negA).map(esc).join(', ')}.`}`);
+ if(lidera.length||empata.length||ausente.length) H.push(`${lidera.length?`SURA lidera en <b>${lidera.map(o=>`${esc(o.t)} (${o.s} notas vs. ${o.mx} del siguiente)`).join(', ')}</b>`:''}${empata.length?`${lidera.length?' y empata en ':'SURA empata en '}<b>${empata.map(o=>`${esc(o.t)} (${o.s})`).join(', ')}</b>`:''}${ausente.length?`, pero no aparece en ${ausente.length} de ${temas.length} temas: ${ausente.map(esc).join(', ')}.`:'.'}`);
+ const sinTipo=TIPOS.filter(t=>!S.some(x=>x.ti==t));
+ const topTi=tipos.map(t=>({t,n:S.filter(x=>x.ti==t).length})).sort((a,b)=>b.n-a.n)[0];
+ H.push(`Por soporte, SURA se concentra en ${topTi.t} (<b>${topTi.n} de ${S.length} notas</b>)${sinTipo.length?` y no tiene presencia en ${sinTipo.join(' ni ')}, mientras la industria suma ${sinTipo.map(t=>`${D.filter(x=>x.ti==t).length} en ${t}`).join(' y ')}`:''}.`);
+}
+$('hallazgos').innerHTML=H.map(h=>`<li>${h}</li>`).join('');
+$('clave').innerHTML=`<span class="tag">HALLAZGO CLAVE</span><p>`+(S.length?(lidera.length||empata.length?`SURA tiene un tono 100% favorable y es referente en <em>${[...lidera,...empata].map(o=>esc(o.t)).join(' y ')}</em>, pero está ausente en ${ausente.length} de ${temas.length} temas de la conversación aseguradora.`:`SURA suma ${S.length} notas y ${fmt(sI)} impactos en el período.`).replace('100% favorable',pct(sPos,S.length)==100?'100% favorable':pct(sPos,S.length)+'% positivo'):'No hay notas de SURA en el período.')+'</p>';
+
+/* tabla */
+const opts=(id,vals,lab)=>{$(id).innerHTML=`<option value="">Todas</option>`+vals.map(v=>`<option value="${esc(v)}">${esc(lab?lab(v):v)}</option>`).join('')};
+opts('f-a',aseg);opts('f-ti',tipos.filter(t=>D.some(x=>x.ti==t)));opts('f-to',tonos);opts('f-te',temas);opts('f-m',[...meses,...(D.some(x=>x.mes==SC)?[SC]:[])],mesLabel);
+const F=['f-q','f-a','f-ti','f-to','f-te','f-m','f-o'];
+function tabla(){
+  const q=norm($('f-q').value),a=$('f-a').value,ti=$('f-ti').value,to=$('f-to').value,te=$('f-te').value,m=$('f-m').value,o=$('f-o').value;
+  let r=D.filter(x=>(!q||norm(x.t).includes(q))&&(!a||x.a==a)&&(!ti||x.ti==ti)&&(!to||x.to==to)&&(!te||x.te==te)&&(!m||x.mes==m));
+  const dv=x=>x.d?x.d.getTime():0;
+  r.sort({fd:(x,y)=>dv(y)-dv(x),fa:(x,y)=>dv(x)-dv(y),id:(x,y)=>y.i-x.i,ia:(x,y)=>x.i-y.i}[o]);
+  $('t-resumen').textContent=`${fmt(r.length)} nota${r.length==1?'':'s'} · ${fmt(sum(r))} impactos potenciales`;
+  document.querySelector('#tabla tbody').innerHTML=r.map(x=>`<tr class="${x.a=='SURA'?'sura':''}"><td>${esc(x.fs||SC)}</td><td>${esc(x.t)}</td><td>${esc(x.m)}</td><td>${esc(x.a)}</td><td>${esc(x.ti)}</td><td><span class="chip ${x.to==SC?'Sin':esc(x.to)}">${esc(x.to)}</span></td><td>${esc(x.te)}</td><td class="num">${fmt(x.i)}</td></tr>`).join('')||'<tr><td colspan="8">Sin resultados para estos filtros.</td></tr>';
+}
+F.forEach(id=>$(id).addEventListener('input',tabla));
+$('f-reset').addEventListener('click',()=>{F.forEach(id=>$(id).value=id=='f-o'?'fd':'');tabla()});
+tabla();
+
+/* notas repetidas */
+const key=x=>norm(x.t)+'|'+norm(x.m)+'|'+x.fs;
+const grp=by(D.map(x=>({...x,k:key(x)})),'k');
+const dup=Object.values(grp).filter(g=>new Set(g.map(x=>x.a)).size>1);
+$('nota-dup').textContent=dup.length?`Nota: ${dup.length} nota${dup.length>1?'s':''} (mismo título, medio y fecha) aparece${dup.length>1?'n':''} asignada${dup.length>1?'s':''} a más de una aseguradora (${[...new Set(dup.flatMap(g=>g.map(x=>x.a)))].join(' y ')}). Cuentan para cada aseguradora mencionada, por eso la suma por aseguradora incluye esas notas una vez por cada una.`:'';
+
+/* resumen de limpieza */
+const li=[];
+li.push(`Filas leídas: <b>${D.length}</b>. Impactos potenciales totales: <b>${fmt(totI)}</b>.`);
+const lst=o=>Object.entries(o).map(([k,v])=>`${esc(k)} (${v})`).join('; ');
+if(Object.keys(log.tono).length)li.push(`Tono unificado: ${lst(log.tono)}.`);
+if(Object.keys(log.tema).length)li.push(`Tema unificado: ${lst(log.tema)}.`);
+if(Object.keys(log.aseg).length)li.push(`Aseguradora unificada: ${lst(log.aseg)}.`);
+li.push(log.vacios.length?`Filas con campos vacíos (mostrados como "Sin clasificar"): ${log.vacios.map(v=>`fila ${v.fila} (${v.faltan.join(', ')}): "${esc(v.t)}"`).join('; ')}.`:'No hay filas con campos vacíos.');
+if(log.fechas.length)li.push(`Fechas que no se pudieron leer: filas ${log.fechas.join(', ')}.`);
+if(log.imp.length)li.push(`Impactos no numéricos (contados como 0): filas ${log.imp.join(', ')}.`);
+if(dup.length)li.push(`Notas repetidas entre aseguradoras: ${dup.length}, se mantienen para cada una.`);
+li.push('Los números de fila corresponden a la grilla original (la fila 1 es el encabezado).');
+$('limpieza').innerHTML=li.map(x=>`<li>${x}</li>`).join('');
+
+/* tooltip */
+const tip=$('tip');
+document.addEventListener('pointermove',e=>{const el=e.target.closest('[data-tip]');if(!el){tip.style.opacity=0;return}tip.textContent=el.dataset.tip;tip.style.opacity=1;const w=tip.offsetWidth;tip.style.left=Math.min(e.clientX+14,innerWidth-w-8)+'px';tip.style.top=(e.clientY+16)+'px'});
+}
+</script>
+</body>
+</html>
